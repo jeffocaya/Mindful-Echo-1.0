@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mindful Echo - Breathe with Awareness</title>
+    <meta name="description" content="A minimalist mindfulness breathing app with real-time audio feedback">
+    <meta name="theme-color" content="#1a2980">
+    
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="manifest.json">
+    
+    <!-- iOS Meta Tags -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="Mindful Echo">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>🌊</text></svg>">
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- CSS -->
+    <link rel="stylesheet" href="/src/css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">
+                <span class="logo-emoji">🌊</span>
+                <span>Mindful Echo</span>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Breathing Screen (Default) -->
+            <div class="screen active" id="breathing-screen">
+                <div class="breathing-interface">
+                    <div class="breathing-circle" id="breathing-circle">
+                        <div class="breath-guide">
+                            <div class="breath-text" id="breath-text">Ready to Begin</div>
+                            <div class="breath-timer" id="breath-timer">--</div>
+                            <div class="breath-counter" id="breath-counter">Take a deep breath</div>
+                        </div>
+                    </div>
+                    
+                    <div class="quick-controls">
+                        <button class="control-btn" id="nature-btn" data-tooltip="Nature Sounds">
+                            <span>🌿</span>
+                            <span>Nature</span>
+                        </button>
+                        <button class="control-btn" id="guide-btn" data-tooltip="Voice Guide">
+                            <span>🗣</span>
+                            <span>Guide</span>
+                        </button>
+                        <button class="control-btn" id="pattern-btn" data-tooltip="Breathing Pattern">
+                            <span>🌀</span>
+                            <span>Pattern</span>
+                        </button>
+                    </div>
+                    
+                    <button class="primary-btn" id="start-btn">
+                        <span class="btn-icon">▶</span>
+                        <span class="btn-text">Start Breathing Session</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Patterns Screen -->
+            <div class="screen" id="patterns-screen">
+                <h2 class="screen-title">Breathing Patterns</h2>
+                <div class="patterns-grid" id="patterns-grid">
+                    <!-- Patterns will be loaded here -->
+                </div>
+            </div>
+
+            <!-- Settings Screen -->
+            <div class="screen" id="settings-screen">
+                <h2 class="screen-title">Settings</h2>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Echo Settings</div>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Echo Intensity</span>
+                            <span id="echo-value">40%</span>
+                        </div>
+                        <input type="range" id="echo-slider" min="10" max="80" value="40">
+                    </div>
+                    <div class="slider-container">
+                        <div class="slider-label">
+                            <span>Echo Delay</span>
+                            <span id="delay-value">0.3s</span>
+                        </div>
+                        <input type="range" id="delay-slider" min="0.1" max="1" step="0.1" value="0.3">
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Preferences</div>
+                    <div class="setting-item">
+                        <span>Daily Reminders</span>
+                        <input type="checkbox" id="daily-reminder">
+                    </div>
+                    <div class="setting-item">
+                        <span>Save Session History</span>
+                        <input type="checkbox" id="save-history" checked>
+                    </div>
+                    <div class="setting-item">
+                        <span>Auto-start Session</span>
+                        <input type="checkbox" id="auto-start">
+                    </div>
+                </div>
+                
+                <div class="settings-group">
+                    <div class="settings-title">Data</div>
+                    <button class="primary-btn" id="export-data" style="margin: 10px 0;">Export Data</button>
+                    <button class="primary-btn" style="background: rgba(239, 68, 68, 0.2);" id="reset-data">Reset All Data</button>
+                </div>
+            </div>
+
+            <!-- Stats Screen -->
+            <div class="screen" id="stats-screen">
+                <h2 class="screen-title">Your Journey</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-value" id="today-sessions">0</div>
+                        <div class="stat-label">Today's Sessions</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-time">0m</div>
+                        <div class="stat-label">Total Time</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="current-streak">0</div>
+                        <div class="stat-label">Day Streak</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="avg-session">0m</div>
+                        <div class="stat-label">Avg. Session</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-screen="breathing">
+                <span>🌬</span>
+                <span>Breathe</span>
+            </button>
+            <button class="nav-btn" data-screen="patterns">
+                <span>🌀</span>
+                <span>Patterns</span>
+            </button>
+            <button class="nav-btn" data-screen="settings">
+                <span>⚙️</span>
+                <span>Settings</span>
+            </button>
+            <button class="nav-btn" data-screen="stats">
+                <span>📊</span>
+                <span>Stats</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Install Prompt -->
+    <div class="install-prompt" id="install-prompt">
+        <div style="flex: 1;">
+            <strong>Install Mindful Echo</strong>
+            <div style="font-size: 14px; opacity: 0.8; margin-top: 5px;">
+                Add to home screen for quick access
+            </div>
+        </div>
+        <button class="control-btn" id="install-btn">Install</button>
+        <button class="control-btn" id="close-install" style="background: rgba(255,255,255,0.05);">Later</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script type="module" src="/src/js/app.js"></script>
+</body>
+</html>
